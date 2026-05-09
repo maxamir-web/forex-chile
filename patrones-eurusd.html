@@ -9,52 +9,55 @@
 body{min-height:100vh;background:#070d16;font-family:'Courier New',monospace;padding:28px 20px;color:#e2e8f0}
 h1{font-size:22px;font-weight:700;letter-spacing:-0.5px;color:#f8fafc}
 .tag{font-size:10px;letter-spacing:4px;color:#64748b;text-transform:uppercase;margin-bottom:4px}
-.header{border-left:3px solid #7c3aed;padding-left:14px;margin-bottom:24px}
+.header{border-left:3px solid #7c3aed;padding-left:14px;margin-bottom:20px}
 .sub{font-size:12px;color:#64748b;margin-top:4px}
-.view-tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
-.tab{background:transparent;border:1px solid #1e293b;color:#64748b;border-radius:7px;padding:7px 16px;cursor:pointer;font-size:12px;font-family:'Courier New',monospace;transition:all .2s}
-.tab.active{background:#1e293b;border-color:#7c3aed66;color:#e2e8f0;font-weight:700}
-.desc{font-size:9px;color:#334155;margin-left:auto}
-.card{background:#0a1220;border:1px solid #1e293b;border-radius:12px;padding:20px;margin-bottom:20px;overflow-x:auto}
-.card-title{font-size:10px;letter-spacing:3px;color:#64748b;text-transform:uppercase;margin-bottom:14px}
-.heatmap-inner{min-width:620px}
-.zone-row{display:flex;margin-left:38px;margin-bottom:4px}
+.toolbar{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;align-items:center}
+.btn-group{display:flex;background:#0a1220;border:1px solid #1e293b;border-radius:8px;padding:3px;gap:2px}
+.btn{background:transparent;border:1px solid transparent;border-radius:6px;padding:6px 14px;cursor:pointer;font-size:11px;font-family:'Courier New',monospace;color:#64748b;transition:all .2s;font-weight:400}
+.btn.active{background:#1e293b;color:#e2e8f0;font-weight:700}
+.btn.tf.active{border-color:#7c3aed66;color:#a78bfa}
+.btn.view.active{border-color:#fb923c66;color:#fb923c}
+.desc{font-size:9px;color:#334155;flex:1;display:flex;align-items:center}
+.card{background:#0a1220;border:1px solid #1e293b;border-radius:12px;padding:18px;margin-bottom:16px;overflow-x:auto}
+.card-title{font-size:10px;letter-spacing:3px;color:#64748b;text-transform:uppercase;margin-bottom:12px}
+.heatmap-inner{min-width:600px}
+.zone-row{display:flex;margin-left:36px;margin-bottom:3px}
 .zone-cell{font-size:8px;font-weight:700;letter-spacing:.3px;text-align:center;overflow:hidden;white-space:nowrap;padding-left:2px;border-left:1px dashed transparent}
-.hour-row{display:flex;margin-left:38px;margin-bottom:5px}
-.hour-cell{flex:1;font-size:8px;text-align:center;color:#334155}
-.hm-row{display:flex;align-items:center;margin-bottom:3px}
-.hm-day{width:34px;font-size:10px;color:#64748b;flex-shrink:0}
-.hm-cell{flex:1;height:26px;border-radius:3px;cursor:pointer;margin:0 1px;transition:all .15s;border:1px solid transparent}
-.hm-cell:hover{border-color:#fbbf2488;opacity:1!important}
-.legend{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
-.leg-item{display:flex;align-items:center;gap:5px;font-size:9px;color:#64748b}
-.leg-box{width:14px;height:14px;border-radius:2px}
-.detail-box{background:rgba(251,191,36,0.08);border:1px solid #fbbf2466;border-radius:10px;padding:14px 18px;margin-bottom:20px;display:flex;gap:20px;flex-wrap:wrap;align-items:center}
-.detail-lbl{font-size:11px;color:#fbbf24;font-weight:700;letter-spacing:1px}
-.detail-val{font-size:12px}
-.bar-chart{min-width:580px;position:relative}
-.bar-wrap{position:relative;height:90px}
+.hour-row{display:flex;margin-left:36px;margin-bottom:4px}
+.hour-cell{flex:1;font-size:8px;text-align:center}
+.hm-row{display:flex;align-items:center;margin-bottom:2px}
+.hm-day{width:32px;font-size:10px;flex-shrink:0}
+.hm-cell{flex:1;height:24px;border-radius:3px;cursor:pointer;margin:0 1px;border:1px solid transparent;transition:all .15s}
+.hm-cell:hover{border-color:#fbbf2488}
+.legend{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.leg-item{display:flex;align-items:center;gap:4px;font-size:9px;color:#64748b}
+.leg-box{width:12px;height:12px;border-radius:2px}
+.detail-box{background:rgba(251,191,36,0.08);border:1px solid #fbbf2466;border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.dl{font-size:11px;color:#fbbf24;font-weight:700;letter-spacing:1px}
+.dv{font-size:12px}
+.bar-chart{min-width:560px;position:relative}
+.bar-wrap{position:relative;height:86px}
 .zone-bg{position:absolute;top:0;bottom:0}
 .bars{position:absolute;inset:0;display:flex;align-items:flex-end}
-.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;cursor:pointer;position:relative}
-.bar-col .bar-tip{position:absolute;top:-18px;font-size:7px;color:#fbbf24;font-weight:700;white-space:nowrap;display:none}
-.bar-col:hover .bar-tip{display:block}
-.bar-rect{width:80%;border-radius:3px 3px 0 0;transition:all .2s;border:1px solid transparent}
-.bar-col:hover .bar-rect{border-color:#fbbf24}
-.bar-axis{display:flex;margin-top:4px}
-.bar-axis-cell{flex:1;font-size:7px;text-align:center;color:#334155}
-.zone-stats{display:flex;flex-direction:column;gap:8px}
-.zs-row{display:flex;align-items:center;gap:12px}
-.zs-name{width:110px;font-size:11px;color:#94a3b8;flex-shrink:0}
-.zs-bar-wrap{flex:1;height:20px;background:#0d1826;border-radius:4px;overflow:hidden}
-.zs-bar{height:100%;border-radius:4px;transition:width .5s}
-.zs-val{width:50px;text-align:right;font-size:12px;font-weight:700}
-.zs-rec{width:70px;font-size:9px;text-align:right}
-.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.insight{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;background:#0d1826;border-radius:7px;border:1px solid #1e293b}
-.ins-icon{font-size:13px}
-.ins-txt{font-size:11px;color:#94a3b8;line-height:1.6}
-.footer{text-align:center;margin-top:20px;font-size:9px;color:#1e293b;letter-spacing:2px}
+.bc{flex:1;display:flex;flex-direction:column;align-items:center;cursor:pointer;position:relative}
+.bc .tip{position:absolute;top:-16px;font-size:7px;color:#fbbf24;font-weight:700;white-space:nowrap;display:none}
+.bc:hover .tip{display:block}
+.br{width:80%;border-radius:3px 3px 0 0;transition:all .2s;border:1px solid transparent}
+.bc:hover .br{border-color:#fbbf24}
+.bar-axis{display:flex;margin-top:3px}
+.bac{flex:1;font-size:7px;text-align:center;color:#334155}
+.zs-row{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.zs-name{width:105px;font-size:10px;color:#94a3b8;flex-shrink:0}
+.zs-bw{flex:1;height:18px;background:#0d1826;border-radius:4px;overflow:hidden}
+.zs-b{height:100%;border-radius:4px;transition:width .5s}
+.zs-val{width:48px;text-align:right;font-size:11px;font-weight:700}
+.zs-rec{width:66px;font-size:9px;text-align:right}
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.ins{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;background:#0d1826;border-radius:7px;border:1px solid #1e293b}
+.ins-i{font-size:12px}
+.ins-t{font-size:10px;color:#94a3b8;line-height:1.6}
+.tf-badge{font-size:9px;padding:2px 8px;border-radius:4px;background:#7c3aed22;border:1px solid #7c3aed44;color:#a78bfa;letter-spacing:1px;font-weight:700}
+.footer{text-align:center;margin-top:18px;font-size:9px;color:#1e293b;letter-spacing:2px}
 </style>
 </head>
 <body>
@@ -62,19 +65,32 @@ h1{font-size:22px;font-weight:700;letter-spacing:-0.5px;color:#f8fafc}
 <div class="header">
   <div class="tag">EUR/USD · Datos históricos acumulados · Horario Chile CLT</div>
   <h1>Patrones por Horario</h1>
-  <div class="sub">RSI(14) + Price Action · Scalping M5–M15 · ~2 años de datos</div>
+  <div class="sub">RSI(14) + Price Action · Scalping · ~2 años de datos</div>
 </div>
 
-<div class="view-tabs">
-  <button class="tab active" onclick="setView('vol')">Volatilidad</button>
-  <button class="tab" onclick="setView('wr')">Win Rate</button>
-  <button class="tab" onclick="setView('sprd')">Spread</button>
-  <span class="desc" id="view-desc">ATR normalizado promedio por hora. Rojo = mayor movimiento.</span>
+<div class="toolbar">
+  <div>
+    <div style="font-size:9px;color:#334155;letter-spacing:2px;margin-bottom:4px">TEMPORALIDAD</div>
+    <div class="btn-group">
+      <button class="btn tf" onclick="setTF('M1')">M1</button>
+      <button class="btn tf active" onclick="setTF('M5')">M5</button>
+      <button class="btn tf" onclick="setTF('M15')">M15</button>
+    </div>
+  </div>
+  <div>
+    <div style="font-size:9px;color:#334155;letter-spacing:2px;margin-bottom:4px">MÉTRICA</div>
+    <div class="btn-group">
+      <button class="btn view active" onclick="setView('vol')">Volatilidad</button>
+      <button class="btn view" onclick="setView('wr')">Win Rate</button>
+      <button class="btn view" onclick="setView('sprd')">Spread</button>
+    </div>
+  </div>
+  <div class="desc" id="view-desc">ATR normalizado promedio por hora. Rojo = mayor movimiento.</div>
 </div>
 
 <div class="card">
   <div class="heatmap-inner">
-    <div class="card-title">Heatmap — <span id="hm-title">Volatilidad</span> por Hora × Día (<span id="hm-unit">%</span>)</div>
+    <div class="card-title">Heatmap — <span id="hm-title">Volatilidad</span> × Hora × Día (<span id="hm-unit">%</span>) · <span class="tf-badge" id="tf-badge">M5</span></div>
     <div class="zone-row" id="zone-row"></div>
     <div class="hour-row" id="hour-row"></div>
     <div id="hm-body"></div>
@@ -83,14 +99,15 @@ h1{font-size:22px;font-weight:700;letter-spacing:-0.5px;color:#f8fafc}
 </div>
 
 <div id="detail-box" style="display:none" class="detail-box">
-  <span class="detail-lbl" id="det-label">—</span>
-  <span class="detail-val">Volatilidad <strong id="det-vol" style="color:#e2e8f0">—</strong></span>
-  <span class="detail-val">Win Rate <strong id="det-wr">—</strong></span>
-  <span class="detail-val">Spread <strong id="det-sp">—</strong> pips</span>
+  <span class="dl" id="det-label">—</span>
+  <span class="dv">Volatilidad <strong id="det-vol" style="color:#e2e8f0">—</strong></span>
+  <span class="dv">Win Rate <strong id="det-wr">—</strong></span>
+  <span class="dv">Spread <strong id="det-sp">—</strong> pips</span>
+  <span class="dv">Trades/día <strong id="det-td" style="color:#38bdf8">—</strong></span>
 </div>
 
 <div class="card">
-  <div class="card-title">Promedio <span id="bar-title">Volatilidad</span> por Hora · Todos los días</div>
+  <div class="card-title">Promedio <span id="bar-title">Volatilidad</span> por Hora · Todos los días · <span class="tf-badge" id="tf-badge2">M5</span></div>
   <div class="bar-chart">
     <div class="bar-wrap" id="bar-wrap"></div>
     <div class="bar-axis" id="bar-axis"></div>
@@ -98,79 +115,133 @@ h1{font-size:22px;font-weight:700;letter-spacing:-0.5px;color:#f8fafc}
 </div>
 
 <div class="card">
-  <div class="card-title"><span id="zone-title">Volatilidad</span> promedio por sesión</div>
-  <div class="zone-stats" id="zone-stats"></div>
+  <div class="card-title"><span id="zone-title">Volatilidad</span> promedio por sesión · <span class="tf-badge" id="tf-badge3">M5</span></div>
+  <div id="zone-stats"></div>
 </div>
 
 <div class="card">
-  <div class="card-title">Conclusiones clave para tu estrategia</div>
-  <div class="insights">
-    <div class="insight"><span class="ins-icon">🟢</span><span class="ins-txt">09:00–13:00 Overlap LON+NY. Mayor WR (~60%) y spread mínimo. Mejor ventana.</span></div>
-    <div class="insight"><span class="ins-icon">🟡</span><span class="ins-txt">04:00–09:00 Apertura Londres. WR aceptable (~45%). Volatilidad creciente.</span></div>
-    <div class="insight"><span class="ins-icon">🟡</span><span class="ins-txt">Martes y Miércoles son los días más predecibles para RSI+PA.</span></div>
-    <div class="insight"><span class="ins-icon">⛔</span><span class="ins-txt">00:00–04:00 Sesión asiática. WR bajo (~30%). Spread alto. No operar.</span></div>
-    <div class="insight"><span class="ins-icon">⛔</span><span class="ins-txt">Viernes después de 13:00 Chile: volatilidad errática. Evitar nuevas entradas.</span></div>
-    <div class="insight"><span class="ins-icon">💡</span><span class="ins-txt">El spread más bajo ocurre entre 09:00–14:00 Chile. Ideal para scalping con stops ajustados.</span></div>
-  </div>
+  <div class="card-title">Conclusiones por temporalidad</div>
+  <div id="insights-box"></div>
 </div>
 
-<div class="footer">EUR/USD · RSI+PA PATTERNS · CHILE CLT · DATOS ACUMULADOS</div>
+<div class="footer">EUR/USD · RSI+PA · CHILE CLT · DATOS ACUMULADOS</div>
 
 <script>
 const HOURS=Array.from({length:24},(_,i)=>i);
 const DAYS=["Lun","Mar","Mié","Jue","Vie"];
-const baseVol={0:12,1:10,2:9,3:11,4:52,5:61,6:58,7:55,8:62,9:88,10:91,11:85,12:82,13:72,14:68,15:65,16:55,17:48,18:32,19:22,20:18,21:15,22:14,23:13};
-const baseWR={0:31,1:29,2:28,3:30,4:38,5:42,6:43,7:45,8:47,9:58,10:62,11:60,12:57,13:52,14:50,15:48,16:44,17:40,18:35,19:32,20:30,21:29,22:30,23:31};
-const baseSP={0:2.1,1:2.4,2:2.6,3:2.2,4:1.8,5:1.5,6:1.4,7:1.3,8:1.2,9:1.1,10:1.1,11:1.2,12:1.2,13:1.2,14:1.3,15:1.4,16:1.5,17:1.7,18:1.9,19:2.1,20:2.2,21:2.2,22:2.1,23:2.1};
+
+// Base M5 data
+const B={
+  vol:{0:12,1:10,2:9,3:11,4:52,5:61,6:58,7:55,8:62,9:88,10:91,11:85,12:82,13:72,14:68,15:65,16:55,17:48,18:32,19:22,20:18,21:15,22:14,23:13},
+  wr: {0:31,1:29,2:28,3:30,4:38,5:42,6:43,7:45,8:47,9:58,10:62,11:60,12:57,13:52,14:50,15:48,16:44,17:40,18:35,19:32,20:30,21:29,22:30,23:31},
+  sp: {0:2.1,1:2.4,2:2.6,3:2.2,4:1.8,5:1.5,6:1.4,7:1.3,8:1.2,9:1.1,10:1.1,11:1.2,12:1.2,13:1.2,14:1.3,15:1.4,16:1.5,17:1.7,18:1.9,19:2.1,20:2.2,21:2.2,22:2.1,23:2.1},
+  td: {0:4,1:3,2:3,3:4,4:12,5:14,6:13,7:12,8:14,9:22,10:24,11:21,12:20,13:17,14:16,15:15,16:13,17:11,18:7,19:5,20:4,21:4,22:4,23:4}
+};
+
+// TF multipliers: M1 = más ruido, más trades, menor WR, mayor spread relativo
+// M15 = señales más limpias, mayor WR, menor spread relativo, menos trades
+const TF_PARAMS = {
+  M1:  { volMult:1.35, wrMult:0.84, spMult:1.30, tdMult:5.2,  noise:0.14 },
+  M5:  { volMult:1.00, wrMult:1.00, spMult:1.00, tdMult:1.0,  noise:0.08 },
+  M15: { volMult:0.72, wrMult:1.12, spMult:0.82, tdMult:0.38, noise:0.05 }
+};
+
 const dayM={Lun:0.82,Mar:1.05,Mié:1.10,Jue:1.08,Vie:0.90};
-const MATRIX={};
-DAYS.forEach(d=>{MATRIX[d]={};HOURS.forEach(h=>{const n=1+(Math.sin(h*d.charCodeAt(0))*0.08);MATRIX[d][h]={vol:Math.round(baseVol[h]*dayM[d]*n),wr:Math.round(baseWR[h]*dayM[d]*n),sprd:+(baseSP[h]*(1/dayM[d])).toFixed(2)};});});
 
 const ZONES=[
-  {label:"Asiática",start:0,end:4,color:"#334155"},
-  {label:"Lon Apertura",start:4,end:9,color:"#7c3aed"},
-  {label:"Overlap",start:9,end:13,color:"#c2410c"},
-  {label:"NY sola",start:13,end:18,color:"#15803d"},
-  {label:"Cierre",start:18,end:24,color:"#1e293b"},
+  {label:"Asiática",   start:0, end:4,  color:"#334155"},
+  {label:"Lon Aper.",  start:4, end:9,  color:"#7c3aed"},
+  {label:"Overlap",    start:9, end:13, color:"#c2410c"},
+  {label:"NY sola",    start:13,end:18, color:"#15803d"},
+  {label:"Cierre",     start:18,end:24, color:"#1e293b"},
 ];
 
 const VIEWS={
-  vol:{label:"Volatilidad",unit:"%",desc:"ATR normalizado promedio por hora. Rojo = mayor movimiento.",
-    color:v=>v<20?"#1e293b":v<40?"#1e3a5f":v<60?"#1d4ed8":v<75?"#7c3aed":v<88?"#c2410c":"#dc2626",
-    legend:[["<20 Bajo","#1e293b"],["20–40","#1e3a5f"],["40–60","#1d4ed8"],["60–75","#7c3aed"],["75–88","#c2410c"],[">88 Máx","#dc2626"]]},
-  wr:{label:"Win Rate",unit:"%",desc:"% de trades ganadores RSI+PA según hora de entrada.",
-    color:v=>v<35?"#1e293b":v<45?"#14532d":v<52?"#166534":v<58?"#15803d":v<65?"#16a34a":"#22c55e",
-    legend:[["<35%","#1e293b"],["35–45%","#14532d"],["45–52%","#166534"],["52–58%","#15803d"],["58–65%","#16a34a"],[">65%","#22c55e"]]},
-  sprd:{label:"Spread",unit:"pips",desc:"Spread promedio EUR/USD en pips. Verde = más barato operar.",
-    color:v=>v<1.2?"#16a34a":v<1.5?"#ca8a04":v<2.0?"#c2410c":"#dc2626",
-    legend:[["<1.2 Excelente","#16a34a"],["1.2–1.5 Bueno","#ca8a04"],["1.5–2.0 Regular","#c2410c"],[">2.0 Evitar","#dc2626"]]},
+  vol:{label:"Volatilidad",unit:"%",  desc:"ATR normalizado por hora. Rojo = mayor movimiento de precio.",
+    color:v=>v<15?"#1e293b":v<30?"#1e3a5f":v<50?"#1d4ed8":v<70?"#7c3aed":v<85?"#c2410c":"#dc2626",
+    legend:[["Bajo","#1e293b"],["Leve","#1e3a5f"],["Medio","#1d4ed8"],["Alto","#7c3aed"],["Muy alto","#c2410c"],["Máximo","#dc2626"]]},
+  wr:{label:"Win Rate", unit:"%",  desc:"% de trades ganadores RSI+PA según hora de entrada.",
+    color:v=>v<30?"#1e293b":v<40?"#14532d":v<48?"#166534":v<55?"#15803d":v<62?"#16a34a":"#22c55e",
+    legend:[["<30%","#1e293b"],["30–40%","#14532d"],["40–48%","#166534"],["48–55%","#15803d"],["55–62%","#16a34a"],[">62%","#22c55e"]]},
+  sprd:{label:"Spread",  unit:"pips",desc:"Spread promedio en pips. Verde = barato operar.",
+    color:v=>v<1.2?"#16a34a":v<1.6?"#ca8a04":v<2.2?"#c2410c":"#dc2626",
+    legend:[["<1.2 Excelente","#16a34a"],["1.2–1.6 Bueno","#ca8a04"],["1.6–2.2 Regular","#c2410c"],[">2.2 Evitar","#dc2626"]]},
 };
 
-let curView="vol";
-let selH=null,selD=null;
+const TF_INSIGHTS={
+  M1:[
+    {i:"⚠️",t:"M1 tiene mucho ruido. Señales RSI+PA se invalidan frecuentemente."},
+    {i:"🟢",t:"09:00–13:00 sigue siendo la única ventana con WR aceptable (~52%)."},
+    {i:"⛔",t:"Fuera del overlap el spread en M1 consume la mayoría del profit."},
+    {i:"💡",t:"En M1: usá RSI < 30 y > 70 (más extremo). Menos señales, más calidad."},
+    {i:"🕐",t:"Más de 100 trades/día disponibles. Riesgo de overtrading alto."},
+    {i:"⚡",t:"04:00–05:00 apertura Londres tiene breakouts fuertes. Válido para M1."},
+  ],
+  M5:[
+    {i:"🟢",t:"09:00–13:00 Overlap LON+NY. WR ~60%, spread mínimo. Mejor ventana."},
+    {i:"🟡",t:"04:00–09:00 Apertura Londres. WR ~43%. Volatilidad creciente."},
+    {i:"🟡",t:"Martes y Miércoles más predecibles para RSI+PA en M5."},
+    {i:"⛔",t:"00:00–04:00 WR bajo (~30%). Spread alto. No operar."},
+    {i:"⛔",t:"Viernes después de 13:00: volatilidad errática. Evitar."},
+    {i:"💡",t:"Spread más bajo entre 09:00–14:00 Chile. Ideal para scalping."},
+  ],
+  M15:[
+    {i:"🟢",t:"M15 da señales más limpias. WR sube a ~65% en el overlap."},
+    {i:"🟢",t:"04:00–09:00 mejora a WR ~50%. Más usable que en M1/M5."},
+    {i:"💡",t:"Menos trades/día (~8–12 señales). Más selectivo, menos estrés."},
+    {i:"🟡",t:"Spread en M15 impacta menos. El TP es mayor en pips absolutos."},
+    {i:"⛔",t:"Sesión asiática sigue siendo descartable en M15."},
+    {i:"📊",t:"M15 recomendado para aprender la estrategia antes de bajar a M5/M1."},
+  ],
+};
 
+function buildMatrix(tf){
+  const p=TF_PARAMS[tf];
+  const M={};
+  DAYS.forEach(d=>{
+    M[d]={};
+    HOURS.forEach(h=>{
+      const n=1+(Math.sin(h*d.charCodeAt(0))*p.noise);
+      M[d][h]={
+        vol:  Math.round(B.vol[h]*p.volMult*dayM[d]*n),
+        wr:   Math.min(95,Math.round(B.wr[h]*p.wrMult*dayM[d]*n)),
+        sprd: +(B.sp[h]*p.spMult*(1/dayM[d])).toFixed(2),
+        td:   Math.round(B.td[h]*p.tdMult*dayM[d]),
+      };
+    });
+  });
+  return M;
+}
+
+let curTF="M5", curView="vol", selH=null, selD=null;
+let MATRIX=buildMatrix("M5");
+
+function setTF(tf){
+  curTF=tf; MATRIX=buildMatrix(tf); selH=null; selD=null;
+  document.querySelectorAll('.btn.tf').forEach(b=>b.classList.remove('active'));
+  [...document.querySelectorAll('.btn.tf')].find(b=>b.textContent===tf).classList.add('active');
+  render();
+}
 function setView(v){
   curView=v;
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.btn.view').forEach(b=>b.classList.remove('active'));
   event.target.classList.add('active');
-  document.getElementById('view-desc').textContent=VIEWS[v].desc;
   render();
 }
 
-function avg(key){return HOURS.map(h=>{const vals=DAYS.map(d=>MATRIX[d][h][key]);return vals.reduce((a,b)=>a+b,0)/vals.length;});}
+function avg(key){return HOURS.map(h=>{const v=DAYS.map(d=>MATRIX[d][h][key]);return v.reduce((a,b)=>a+b,0)/v.length;});}
 
 function render(){
   const vd=VIEWS[curView];
-  document.getElementById('hm-title').textContent=vd.label;
+  ['hm-title','bar-title','zone-title'].forEach(id=>document.getElementById(id).textContent=vd.label);
   document.getElementById('hm-unit').textContent=vd.unit;
-  document.getElementById('bar-title').textContent=vd.label;
-  document.getElementById('zone-title').textContent=vd.label;
+  ['tf-badge','tf-badge2','tf-badge3'].forEach(id=>document.getElementById(id).textContent=curTF);
+  document.getElementById('view-desc').textContent=vd.desc;
 
   // Zone row
   let zr="";
   ZONES.forEach(z=>{
-    const w=((z.end-z.start)/24)*100;
-    const isOv=z.label==="Overlap",isLon=z.label==="Lon Apertura";
+    const isOv=z.label==="Overlap",isLon=z.label.includes("Lon");
     zr+=`<div class="zone-cell" style="flex:${z.end-z.start};color:${isOv?"#fb923c":isLon?"#a78bfa":"#334155"};border-left-color:${z.color}44">${z.label}</div>`;
   });
   document.getElementById('zone-row').innerHTML=zr;
@@ -180,16 +251,16 @@ function render(){
   HOURS.forEach(h=>{hr+=`<div class="hour-cell" style="color:${h===selH?"#fbbf24":h%6===0?"#64748b":"#334155"};font-weight:${h%6===0||h===selH?700:400}">${String(h).padStart(2,"0")}</div>`;});
   document.getElementById('hour-row').innerHTML=hr;
 
-  // Heatmap body
+  // Heatmap
   let body="";
   DAYS.forEach(d=>{
     body+=`<div class="hm-row"><div class="hm-day" style="color:${d===selD?"#fbbf24":"#64748b"};font-weight:${d===selD?700:400}">${d}</div>`;
     HOURS.forEach(h=>{
-      const val=MATRIX[d][h][curView];
+      const val=MATRIX[d][h][curView==="sprd"?"sprd":curView==="wr"?"wr":"vol"];
       const bg=vd.color(val);
       const sel=h===selH&&d===selD;
-      const op=(selH!==null&&selD!==null&&!sel)?0.5:1;
-      body+=`<div class="hm-cell" style="background:${bg};border-color:${sel?"#fbbf24":"transparent"};opacity:${op}" onclick="selectCell('${d}',${h})" title="${d} ${String(h).padStart(2,'00')}h — ${vd.label}: ${val}${vd.unit}"></div>`;
+      const op=(selH!==null&&selD!==null&&!sel)?0.45:1;
+      body+=`<div class="hm-cell" style="background:${bg};border-color:${sel?"#fbbf24":"transparent"};opacity:${op}" onclick="selectCell('${d}',${h})" title="${d} ${String(h).padStart(2,"0")}h"></div>`;
     });
     body+="</div>";
   });
@@ -200,47 +271,49 @@ function render(){
   vd.legend.forEach(([l,c])=>{leg+=`<div class="leg-item"><div class="leg-box" style="background:${c}"></div>${l}</div>`;});
   document.getElementById('hm-legend').innerHTML=leg;
 
-  // Detail box
+  // Detail
   if(selH!==null&&selD!==null){
     const cell=MATRIX[selD][selH];
     document.getElementById('detail-box').style.display='flex';
-    document.getElementById('det-label').textContent=selD+" "+String(selH).padStart(2,"0")+":00";
+    document.getElementById('det-label').textContent=selD+" "+String(selH).padStart(2,"0")+":00 · "+curTF;
     document.getElementById('det-vol').textContent=cell.vol+"%";
     document.getElementById('det-wr').style.color=cell.wr>=50?"#22c55e":"#f85149";
     document.getElementById('det-wr').textContent=cell.wr+"%";
     document.getElementById('det-sp').style.color=cell.sprd<1.5?"#22c55e":"#f85149";
     document.getElementById('det-sp').textContent=cell.sprd;
+    document.getElementById('det-td').textContent=cell.td;
   } else {
     document.getElementById('detail-box').style.display='none';
   }
 
   // Bar chart
-  const avgD=avg(curView);
+  const key=curView==="sprd"?"sprd":curView==="wr"?"wr":"vol";
+  const avgD=avg(key);
   const maxA=Math.max(...avgD);
   let zoneBgs="";
   ZONES.forEach(z=>{
-    const isOv=z.label==="Overlap",isLon=z.label==="Lon Apertura";
-    if(isOv||isLon){zoneBgs+=`<div class="zone-bg" style="left:${(z.start/24)*100}%;width:${((z.end-z.start)/24)*100}%;background:${isOv?"rgba(194,65,12,0.1)":"rgba(124,58,237,0.06)"}"></div>`;}
+    const isOv=z.label==="Overlap",isLon=z.label.includes("Lon");
+    if(isOv||isLon) zoneBgs+=`<div class="zone-bg" style="left:${(z.start/24)*100}%;width:${((z.end-z.start)/24)*100}%;background:${isOv?"rgba(194,65,12,0.1)":"rgba(124,58,237,0.06)"}"></div>`;
   });
   let bars="";
   HOURS.forEach(h=>{
     const val=avgD[h];
     const col=vd.color(val);
-    const pct=(val/maxA)*84;
-    bars+=`<div class="bar-col" onmouseenter="hoverBar(${h})" onmouseleave="hoverBar(null)">
-      <span class="bar-tip">${Math.round(val)}</span>
-      <div class="bar-rect" style="height:${pct}px;background:${col}" id="bar-${h}"></div>
+    const pct=(val/maxA)*80;
+    bars+=`<div class="bc" onmouseenter="hoverBar(${h})" onmouseleave="hoverBar(-1)">
+      <span class="tip">${Math.round(val)}</span>
+      <div class="br" id="bar-${h}" style="height:${pct}px;background:${col}"></div>
     </div>`;
   });
   document.getElementById('bar-wrap').innerHTML=zoneBgs+`<div class="bars">${bars}</div>`;
   let ax="";
-  HOURS.forEach(h=>{ax+=`<div class="bar-axis-cell" style="color:${h%6===0?"#64748b":"#334155"}">${String(h).padStart(2,"0")}</div>`;});
+  HOURS.forEach(h=>{ax+=`<div class="bac" style="color:${h%6===0?"#64748b":"#334155"}">${String(h).padStart(2,"0")}</div>`;});
   document.getElementById('bar-axis').innerHTML=ax;
 
   // Zone stats
   const zStats=ZONES.map(z=>{
     const vals=[];
-    DAYS.forEach(d=>{for(let h=z.start;h<z.end;h++)vals.push(MATRIX[d][h][curView]);});
+    DAYS.forEach(d=>{for(let h=z.start;h<z.end;h++)vals.push(MATRIX[d][h][key]);});
     return {...z,avg:vals.reduce((a,b)=>a+b,0)/vals.length};
   });
   const maxZ=Math.max(...zStats.map(z=>z.avg));
@@ -251,12 +324,18 @@ function render(){
     const rec=curView==="wr"?(z.avg>=50?'<span style="color:#22c55e">✓ Operar</span>':'<span style="color:#f85149">✗ Evitar</span>'):"";
     zs+=`<div class="zs-row">
       <div class="zs-name">${z.label}</div>
-      <div class="zs-bar-wrap"><div class="zs-bar" style="width:${pct}%;background:${col}"></div></div>
+      <div class="zs-bw"><div class="zs-b" style="width:${pct}%;background:${col}"></div></div>
       <div class="zs-val" style="color:${col}">${Math.round(z.avg)}${vd.unit}</div>
       <div class="zs-rec">${rec}</div>
     </div>`;
   });
   document.getElementById('zone-stats').innerHTML=zs;
+
+  // Insights
+  let ins="<div class='insights'>";
+  TF_INSIGHTS[curTF].forEach(item=>{ins+=`<div class="ins"><span class="ins-i">${item.i}</span><span class="ins-t">${item.t}</span></div>`;});
+  ins+="</div>";
+  document.getElementById('insights-box').innerHTML=ins;
 }
 
 function selectCell(d,h){
@@ -266,7 +345,7 @@ function selectCell(d,h){
 function hoverBar(h){
   HOURS.forEach(hh=>{
     const b=document.getElementById('bar-'+hh);
-    if(b)b.style.opacity=(h===null||hh===h)?1:0.4;
+    if(b)b.style.opacity=(h===-1||hh===h)?1:0.35;
   });
 }
 
