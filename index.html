@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesiones Forex · Horario Chile</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:#070d16;font-family:'Courier New',monospace;padding:28px 20px;color:#e2e8f0}
+  h1{font-size:24px;font-weight:700;letter-spacing:-0.5px;color:#f8fafc}
+  .tag{font-size:10px;letter-spacing:4px;color:#64748b;text-transform:uppercase;margin-bottom:4px}
+  .sub{font-size:12px;color:#64748b;margin-top:4px}
+  .header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:16px}
+  .header-left{border-left:3px solid #fb923c;padding-left:14px}
+  .toggle-wrap{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+  .toggle{display:flex;background:#0a1220;border:1px solid #1e293b;border-radius:10px;padding:4px}
+  .toggle-btn{background:transparent;border:1px solid transparent;border-radius:7px;padding:7px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .2s;font-family:'Courier New',monospace}
+  .toggle-btn.active{background:#1e3a5f;border-color:#38bdf866}
+  .toggle-btn span.main{font-size:11px;font-weight:700;color:#64748b;font-family:'Courier New',monospace}
+  .toggle-btn.active span.main{color:#e2e8f0}
+  .toggle-btn span.sub2{font-size:8px;color:#334155;letter-spacing:1px}
+  .toggle-btn.active span.sub2{color:#38bdf8}
+  .auto-note{font-size:9px;color:#334155;letter-spacing:1px}
+  .statusbar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+  .pill{background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:10px 14px}
+  .pill .plabel{font-size:9px;color:#334155;letter-spacing:2px;text-transform:uppercase;margin-bottom:2px}
+  .pill .pval{font-size:13px;font-weight:700}
+  .pill .pval.yellow{color:#fbbf24}
+  .pill .pval.gray{color:#475569}
+  .hotpill{background:rgba(251,146,60,0.1);border:1px solid #fb923c66;border-radius:8px;padding:10px 14px;font-size:13px;color:#fb923c;font-weight:700;display:flex;align-items:center}
+  .holiday-pill{background:rgba(248,81,73,0.1);border:1px solid #f8514966;border-radius:8px;padding:10px 14px}
+  .holiday-pill .plabel{font-size:9px;color:#f85149;letter-spacing:2px;text-transform:uppercase;margin-bottom:2px}
+  .holiday-pill .pval{font-size:13px;color:#f8fafc;font-weight:700}
+  .card{background:#0a1220;border:1px solid #1e293b;border-radius:12px;padding:20px;margin-bottom:20px;overflow-x:auto}
+  .timeline-inner{min-width:680px}
+  .hour-labels{position:relative;height:22px;margin-bottom:5px}
+  .hour-label{position:absolute;font-size:8px;transform:translateX(-50%);letter-spacing:.5px}
+  .zone-labels{position:relative;height:18px;margin-bottom:3px}
+  .zone-label{position:absolute;font-size:8px;font-weight:700;letter-spacing:.3px;text-align:center;overflow:hidden;white-space:nowrap;padding-left:2px}
+  .timeline-rows{position:relative}
+  .hotzone-bg{position:absolute;top:0;bottom:0;pointer-events:none}
+  .session-row{position:relative;height:36px;margin-bottom:7px}
+  .row-bg{position:absolute;inset:0;background:#0d1826;border-radius:6px;border:1px solid #1e293b}
+  .grid-line{position:absolute;top:0;bottom:0;width:1px}
+  .session-bar{position:absolute;top:5px;height:26px;border-radius:4px;display:flex;align-items:center;padding-left:6px;overflow:hidden;transition:opacity .2s}
+  .session-bar span{font-size:10px;font-weight:700;white-space:nowrap;letter-spacing:.5px}
+  .now-line{position:absolute;top:0;bottom:0;width:2px;z-index:10}
+  .now-label{position:absolute;top:-26px;transform:translateX(-50%);background:#fbbf24;color:#000;font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;white-space:nowrap;z-index:20}
+  .hz-labels{position:relative;height:18px;margin-top:4px}
+  .hz-label{position:absolute;font-size:8px;font-weight:700;letter-spacing:.3px;text-align:center;overflow:hidden;white-space:nowrap}
+  .axis-label{text-align:center;font-size:8px;color:#334155;margin-top:8px;letter-spacing:2px;text-transform:uppercase}
+  .session-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:20px}
+  .scard{border-radius:10px;padding:12px 14px;transition:all .3s;border:1px solid #1e293b;background:#0a1220}
+  .scard.active{border-color:var(--c66)}
+  .scard-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .scard-name{font-size:12px;font-weight:700}
+  .live-badge{margin-left:auto;font-size:8px;padding:2px 6px;border-radius:3px;font-weight:700;letter-spacing:1px}
+  .scard-time{font-size:16px;font-weight:700;color:#f8fafc;margin-bottom:3px}
+  .scard-desc{font-size:9px;color:#64748b;line-height:1.5}
+  .arrow{font-size:11px;color:#475569;margin:0 5px}
+  .hz-card{border-radius:12px;padding:18px;margin-bottom:20px;background:#0a1220;border:1px solid #1e293b}
+  .hz-row{display:flex;align-items:center;gap:12px;border-radius:8px;padding:9px 14px;flex-wrap:wrap;margin-bottom:8px}
+  .hz-time{min-width:130px;font-size:13px;font-weight:700;color:#f8fafc}
+  .hz-note{flex:1;font-size:11px;color:#94a3b8}
+  .stars{letter-spacing:1px;font-size:11px}
+  .hol-card{border-radius:12px;padding:18px;margin-bottom:20px;background:#0a1220;border:1px solid #1e293b}
+  .hol-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 12px;border-radius:8px;margin-bottom:6px;border:1px solid #1e293b;background:#0d1826}
+  .hol-row.today{background:rgba(248,81,73,0.08);border-color:#f8514966}
+  .hol-date{min-width:120px;font-size:11px;font-weight:700;color:#e2e8f0}
+  .hol-date.tod{color:#f85149}
+  .hol-name{flex:1;font-size:11px;color:#94a3b8}
+  .impact-badge{font-size:9px;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:1px;text-transform:uppercase}
+  .tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+  .tip{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;background:#0d1826;border-radius:6px;border:1px solid #1e293b}
+  .tip-icon{font-size:13px}
+  .tip-txt{font-size:11px;color:#94a3b8;line-height:1.6}
+  .footer{text-align:center;margin-top:20px;font-size:9px;color:#1e293b;letter-spacing:2px}
+  @media(max-width:600px){.header{flex-direction:column}.toggle-wrap{align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="tag" id="tz-tag">Horario Chile (CLT · UTC−4)</div>
+    <h1>Sesiones Forex</h1>
+    <div class="sub">EUR/USD · Scalping M5–M15 · Ventanas óptimas</div>
+  </div>
+  <div class="toggle-wrap">
+    <div class="toggle">
+      <button class="toggle-btn" id="btn-winter" onclick="setSeason(false)">
+        <span class="main">🌙 Invierno</span><span class="sub2">CLT · UTC−4</span>
+      </button>
+      <button class="toggle-btn" id="btn-auto" onclick="setSeason(null)">
+        <span class="main">Auto</span><span class="sub2" id="auto-sub">activo</span>
+      </button>
+      <button class="toggle-btn" id="btn-summer" onclick="setSeason(true)">
+        <span class="main">☀️ Verano</span><span class="sub2">CLST · UTC−3</span>
+      </button>
+    </div>
+    <div class="auto-note" id="auto-note"></div>
+  </div>
+</div>
+
+<div class="statusbar">
+  <div class="pill"><div class="plabel">Fecha</div><div class="pval" id="date-val" style="color:#e2e8f0">—</div></div>
+  <div class="pill"><div class="plabel">Hora Chile</div><div class="pval yellow" id="time-val">--:--</div></div>
+  <div class="pill" id="sess-pill"><div class="plabel">Sesión activa</div><div class="pval gray" id="sess-val">—</div></div>
+  <div class="hotpill" id="hot-pill" style="display:none"></div>
+  <div class="holiday-pill" id="hol-today" style="display:none">
+    <div class="plabel">Feriado hoy</div><div class="pval" id="hol-today-name"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="timeline-inner">
+    <div class="zone-labels" id="zone-labels"></div>
+    <div class="hour-labels" id="hour-labels"></div>
+    <div class="timeline-rows" id="timeline-rows"></div>
+    <div class="hz-labels" id="hz-labels"></div>
+    <div class="axis-label" id="axis-label"></div>
+  </div>
+</div>
+
+<div class="session-cards" id="session-cards"></div>
+
+<div class="hz-card">
+  <div class="tag" style="margin-bottom:14px">Ventanas óptimas EUR/USD</div>
+  <div id="hz-rows"></div>
+</div>
+
+<div class="hol-card">
+  <div class="tag" style="margin-bottom:14px">Feriados Chile próximos · impacto en trading</div>
+  <div id="hol-rows"></div>
+  <div style="font-size:9px;color:#334155;margin-top:8px;line-height:1.6">
+    ⚠ Feriados de alto impacto: evitar operaciones. Menor liquidez y spreads elevados.
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:20px">
+  <div class="tag" style="margin-bottom:12px">Notas scalping EUR/USD desde Chile</div>
+  <div class="tips-grid" id="tips-grid"></div>
+</div>
+
+<div class="footer" id="footer"></div>
+
+<script>
+const SESSIONS=[
+  {name:"Sídney",    flag:"🇦🇺",color:"#38bdf8",utcOpen:22,utcClose:7, desc:"Apertura semanal. Volumen bajo."},
+  {name:"Tokio",     flag:"🇯🇵",color:"#a78bfa",utcOpen:0, utcClose:9, desc:"JPY y cruces asiáticos. EUR/USD lateral."},
+  {name:"Londres",   flag:"🇬🇧",color:"#fb923c",utcOpen:8, utcClose:17,desc:"Mayor volumen del día. Movimientos fuertes."},
+  {name:"Nueva York",flag:"🇺🇸",color:"#4ade80",utcOpen:13,utcClose:22,desc:"Noticias USD. Continuación de tendencia."},
+];
+const MONTHS=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const MONTHS3=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const DOW=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+const IMPACT_COLOR={high:"#f85149",med:"#fbbf24",low:"#64748b"};
+const IMPACT_LABEL={high:"Alto impacto",med:"Impacto medio",low:"Impacto bajo"};
+
+function mod24(h){return((h%24)+24)%24;}
+function pad(h){return String(Math.floor(mod24(h))).padStart(2,"0");}
+function fmt12(h){h=Math.floor(mod24(h));const ap=h<12?"AM":"PM";const h12=h===0?12:h>12?h-12:h;return String(h12).padStart(2,"0")+":00 "+ap;}
+function utc2chile(h,off){return mod24(h+off);}
+function segs(s,off){const o=utc2chile(s.utcOpen,off),c=utc2chile(s.utcClose,off);if(o<c)return[{from:o,to:c}];return[{from:o,to:24},{from:0,to:c}];}
+
+function nthWeekday(y,month,wd,n){const d=new Date(y,month,1);let cnt=0;while(true){if(d.getDay()===wd){cnt++;if(cnt===n)return new Date(d);}d.setDate(d.getDate()+1);}}
+function autoOffset(){
+  const now=new Date(),m=now.getMonth();
+  if(m>=7)return -3;
+  const y=now.getFullYear();
+  const sumEnd=nthWeekday(y,3,6,2);
+  if(now.getTime()<sumEnd.getTime())return -3;
+  return -4;
+}
+
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m2=Math.floor((a+11*h+22*l)/451);const mo=Math.floor((h+l-7*m2+114)/31)-1,da=((h+l-7*m2+114)%31)+1;return new Date(y,mo,da);}
+function fmt8(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function holidays(y){const e=easter(y);const gf=new Date(e);gf.setDate(e.getDate()-2);const hs=new Date(e);hs.setDate(e.getDate()-1);return[
+  {date:y+"-01-01",name:"Año Nuevo",impact:"low"},
+  {date:fmt8(gf),name:"Viernes Santo",impact:"high"},
+  {date:fmt8(hs),name:"Sábado Santo",impact:"high"},
+  {date:y+"-05-01",name:"Día del Trabajo",impact:"med"},
+  {date:y+"-05-21",name:"Glorias Navales",impact:"med"},
+  {date:y+"-06-29",name:"San Pedro y San Pablo",impact:"low"},
+  {date:y+"-07-16",name:"Virgen del Carmen",impact:"low"},
+  {date:y+"-08-15",name:"Asunción de la Virgen",impact:"low"},
+  {date:y+"-09-18",name:"Independencia Nacional",impact:"high"},
+  {date:y+"-09-19",name:"Glorias del Ejército",impact:"high"},
+  {date:y+"-10-12",name:"Encuentro Dos Mundos",impact:"low"},
+  {date:y+"-10-31",name:"Iglesias Evangélicas",impact:"low"},
+  {date:y+"-11-01",name:"Todos los Santos",impact:"low"},
+  {date:y+"-12-08",name:"Inmaculada Concepción",impact:"low"},
+  {date:y+"-12-25",name:"Navidad",impact:"med"},
+];}
+function nextHolidays(n){const today=fmt8(new Date());const y=new Date().getFullYear();const all=[...holidays(y),...holidays(y+1)].sort((a,b)=>a.date.localeCompare(b.date));return all.filter(h=>h.date>=today).slice(0,n);}
+
+function hotZones(off){
+  const lo=mod24(8+off),lc=mod24(17+off),nyo=mod24(13+off);
+  return[
+    {label:"🔥 Overlap LON+NY",start:nyo,end:lc,color:"rgba(251,146,60,0.18)",border:"#fb923c",note:"Mejor horario EUR/USD. Máxima liquidez.",rating:5},
+    {label:"⚡ Apertura Londres",start:lo,end:mod24(lo+2),color:"rgba(251,146,60,0.08)",border:"#fb923c80",note:"Breakout rango asiático. Alta volatilidad.",rating:4},
+    {label:"⚡ Apertura NY",start:nyo,end:mod24(nyo+1),color:"rgba(74,222,128,0.1)",border:"#4ade8080",note:"Noticias económicas USA. Cuidado con spread.",rating:4},
+  ];
+}
+function getTips(off){
+  const lo=mod24(8+off),nyo=mod24(13+off),nyc=mod24(22+off),lc=mod24(17+off);
+  return[
+    {icon:"⛔",txt:"00:00–"+pad(lo)+":00 · Sesión asiática. EUR/USD lateral. Evitar."},
+    {icon:"🟡",txt:pad(lo)+":00–"+pad(nyo)+":00 · Apertura Londres. Volatilidad creciente."},
+    {icon:"🟢",txt:pad(nyo)+":00–"+pad(lc)+":00 · Overlap LON+NY. Máxima liquidez. Mejor ventana."},
+    {icon:"🟡",txt:pad(lc)+":00–"+pad(nyc)+":00 · Sesión NY sola. Selectivo."},
+    {icon:"⛔",txt:pad(nyc)+":00–00:00 · Cierre NY. Volumen muy bajo. Evitar."},
+  ];
+}
+
+// State
+let manualSummer=null;
+let intervalId=null;
+
+function getOffset(){return manualSummer===null?autoOffset():manualSummer?-3:-4;}
+
+function setSeason(val){
+  manualSummer=val;
+  document.querySelectorAll('.toggle-btn').forEach(b=>b.classList.remove('active'));
+  if(val===null) document.getElementById('btn-auto').classList.add('active');
+  else if(val===false) document.getElementById('btn-winter').classList.add('active');
+  else document.getElementById('btn-summer').classList.add('active');
+  document.getElementById('auto-sub').textContent=val===null?'activo':'manual';
+  render();
+}
+
+function stars(n){let s='';for(let i=1;i<=5;i++)s+='<span style="color:'+(i<=n?'#fbbf24':'#334155')+'">★</span>';return s;}
+
+function render(){
+  const off=getOffset();
+  const isSummer=off===-3;
+  const tzLabel=isSummer?"CLST · UTC−3":"CLT · UTC−4";
+  document.getElementById('tz-tag').textContent="Horario Chile ("+tzLabel+")";
+  document.getElementById('auto-note').textContent=manualSummer===null?"↑ detectado automáticamente · "+tzLabel:"";
+  document.getElementById('footer').textContent="CHILE "+tzLabel+" · ACTUALIZACIÓN AUTOMÁTICA";
+
+  const now=new Date();
+  const utcH=now.getUTCHours()+now.getUTCMinutes()/60;
+  const nowChile=utc2chile(utcH,off);
+
+  // Date
+  document.getElementById('date-val').textContent=DOW[now.getDay()]+" "+now.getDate()+" de "+MONTHS[now.getMonth()]+" "+now.getFullYear();
+  // Time
+  document.getElementById('time-val').textContent=pad(nowChile)+":"+String(Math.floor((nowChile%1)*60)).padStart(2,"0");
+
+  // Active session
+  const hz=hotZones(off);
+  let activeSess=null;
+  SESSIONS.forEach(s=>{
+    const sg=segs(s,off);
+    if(sg.some(sg=>nowChile>=sg.from&&nowChile<sg.to))activeSess=s;
+  });
+  const sp=document.getElementById('sess-pill');
+  const sv=document.getElementById('sess-val');
+  if(activeSess){
+    sp.style.background=activeSess.color+"22";
+    sp.style.borderColor=activeSess.color+"66";
+    sv.style.color=activeSess.color;
+    sv.textContent=activeSess.flag+" "+activeSess.name;
+  }else{
+    sp.style.background="#0f172a";sp.style.borderColor="#1e293b";
+    sv.style.color="#475569";sv.textContent="Mercado cerrado";
+  }
+
+  // Hot zone
+  const inHz=hz.find(z=>nowChile>=z.start&&nowChile<z.end);
+  const hp=document.getElementById('hot-pill');
+  hp.style.display=inHz?"flex":"none";
+  if(inHz)hp.textContent=inHz.label;
+
+  // Holiday today
+  const todayStr=fmt8(now);
+  const upcoming=nextHolidays(6);
+  const todayHol=upcoming.find(h=>h.date===todayStr);
+  document.getElementById('hol-today').style.display=todayHol?"block":"none";
+  if(todayHol)document.getElementById('hol-today-name').textContent="🎌 "+todayHol.name;
+
+  // Timeline
+  buildTimeline(off,nowChile,hz);
+
+  // Session cards
+  buildSessionCards(off,nowChile);
+
+  // Hot zone rows
+  let hzHTML="";
+  hz.forEach(z=>{
+    hzHTML+=`<div class="hz-row" style="background:${z.color};border:1px solid ${z.border}">
+      <div class="hz-time">${fmt12(z.start)} — ${fmt12(z.end)}</div>
+      <div class="hz-note">${z.note}</div>
+      <div class="stars">${stars(z.rating)}</div>
+    </div>`;
+  });
+  document.getElementById('hz-rows').innerHTML=hzHTML;
+
+  // Holidays
+  let holHTML="";
+  upcoming.forEach(h=>{
+    const d=new Date(h.date+"T12:00:00");
+    const isToday=h.date===todayStr;
+    const col=IMPACT_COLOR[h.impact];
+    holHTML+=`<div class="hol-row${isToday?" today":""}">
+      <div class="hol-date${isToday?" tod":""}">${isToday?"📍 HOY ":""}${DOW[d.getDay()]} ${d.getDate()} ${MONTHS3[d.getMonth()].toUpperCase()}</div>
+      <div class="hol-name">${h.name}</div>
+      <div class="impact-badge" style="color:${col};background:${col}22;border:1px solid ${col}44">${IMPACT_LABEL[h.impact]}</div>
+    </div>`;
+  });
+  document.getElementById('hol-rows').innerHTML=holHTML;
+
+  // Tips
+  const tips=getTips(off);
+  let tHTML="";
+  tips.forEach(t=>{tHTML+=`<div class="tip"><span class="tip-icon">${t.icon}</span><span class="tip-txt">${t.txt}</span></div>`;});
+  document.getElementById('tips-grid').innerHTML=tHTML;
+
+  // Axis label
+  document.getElementById('axis-label').textContent="Hora Chile ("+tzLabel+") — 00:00 a 23:00";
+}
+
+function buildTimeline(off,nowChile,hz){
+  const hours=Array.from({length:24},(_,i)=>i);
+
+  // Hour labels
+  let hl="";
+  hours.forEach(h=>{
+    const isKey=h%6===0;
+    hl+=`<div class="hour-label" style="left:${(h/24)*100}%;color:${isKey?"#64748b":"#334155"};font-weight:${isKey?700:400}">${String(h).padStart(2,"0")}h</div>`;
+  });
+  document.getElementById('hour-labels').innerHTML=hl;
+
+  // Zone labels
+  const zones=[
+    {label:"Asiática",start:0,end:4,color:"#334155"},
+    {label:"Lon Apertura",start:4,end:9,color:"#7c3aed"},
+    {label:"Overlap",start:9,end:13,color:"#c2410c"},
+    {label:"NY sola",start:13,end:18,color:"#15803d"},
+    {label:"Cierre",start:18,end:24,color:"#334155"},
+  ].map(z=>{
+    const o=mod24(z.start+off-(off)),cl=mod24(z.end+off-(off));
+    return z;
+  });
+  // adjust zone start/end by offset? No, zones are already in Chile time
+  // Actually the zones are fixed in Chile time relative to sessions
+  // Let's compute them from session times
+  const lo=mod24(8+off),nyo=mod24(13+off),lc=mod24(17+off),nyc=mod24(22+off);
+  const dynZones=[
+    {label:"Asiática",start:0,end:lo,color:"#334155"},
+    {label:"Lon Apertura",start:lo,end:nyo,color:"#7c3aed"},
+    {label:"Overlap",start:nyo,end:lc,color:"#c2410c"},
+    {label:"NY sola",start:lc,end:nyc,color:"#15803d"},
+    {label:"Cierre",start:nyc,end:24,color:"#334155"},
+  ];
+  let zl="";
+  dynZones.forEach(z=>{
+    const w=((z.end-z.start)/24)*100;
+    const isOverlap=z.label==="Overlap";
+    const isLon=z.label==="Lon Apertura";
+    zl+=`<div class="zone-label" style="left:${(z.start/24)*100}%;width:${w}%;color:${isOverlap?"#fb923c":isLon?"#a78bfa":"#334155"}">${z.label}</div>`;
+  });
+  document.getElementById('zone-labels').innerHTML=zl;
+
+  // Rows
+  let rows=`<div style="position:absolute;top:0;bottom:0;left:0;right:0;pointer-events:none">`;
+  // hot zone bgs
+  hz.forEach(z=>{
+    const w=z.end>z.start?z.end-z.start:24-z.start+z.end;
+    rows+=`<div style="position:absolute;left:${(z.start/24)*100}%;width:${(w/24)*100}%;top:0;bottom:0;background:${z.color};border-left:1px dashed ${z.border};border-right:1px dashed ${z.border}"></div>`;
+  });
+  rows+="</div>";
+  SESSIONS.forEach(s=>{
+    const sg=segs(s,off);
+    const isActive=sg.some(sg=>nowChile>=sg.from&&nowChile<sg.to);
+    rows+=`<div class="session-row">`;
+    rows+=`<div class="row-bg"></div>`;
+    hours.forEach(h=>{rows+=`<div class="grid-line" style="left:${(h/24)*100}%;background:${h%6===0?"#1e293b":"#0f1a27"}"></div>`;});
+    sg.forEach(seg=>{
+      rows+=`<div class="session-bar" style="left:${(seg.from/24)*100}%;width:${((seg.to-seg.from)/24)*100}%;background:${s.color}28;border:1.5px solid ${s.color}">
+        <span style="color:${s.color}">${s.flag} ${s.name.toUpperCase()}</span></div>`;
+    });
+    rows+=`<div class="now-line" style="left:${(nowChile/24)*100}%;background:#fbbf24;box-shadow:0 0 6px #fbbf24"></div>`;
+    rows+="</div>";
+  });
+  // now label (above first row)
+  rows+=`<div class="now-label" style="left:${(nowChile/24)*100}%;top:-26px">AHORA</div>`;
+  // hz labels
+  let hzl="";
+  hz.forEach(z=>{const w=z.end>z.start?z.end-z.start:24-z.start+z.end;hzl+=`<div class="hz-label" style="left:${(z.start/24)*100}%;width:${(w/24)*100}%;color:${z.border.replace("80","")}">${z.label}</div>`;});
+  document.getElementById('hz-labels').innerHTML=hzl;
+  document.getElementById('timeline-rows').innerHTML=rows;
+}
+
+function buildSessionCards(off,nowChile){
+  let html="";
+  SESSIONS.forEach(s=>{
+    const sg=segs(s,off);
+    const isActive=sg.some(g=>nowChile>=g.from&&nowChile<g.to);
+    const open=utc2chile(s.utcOpen,off),close=utc2chile(s.utcClose,off);
+    html+=`<div class="scard${isActive?" active":""}" style="${isActive?"background:"+s.color+"12;--c66:"+s.color+"66":""}">
+      <div class="scard-top">
+        <span style="font-size:16px">${s.flag}</span>
+        <span class="scard-name" style="color:${s.color}">${s.name}</span>
+        ${isActive?`<span class="live-badge" style="background:${s.color}33;color:${s.color}">LIVE</span>`:""}
+      </div>
+      <div class="scard-time">${fmt12(open)}<span class="arrow">→</span>${fmt12(close)}</div>
+      <div class="scard-desc">${s.desc}</div>
+    </div>`;
+  });
+  document.getElementById('session-cards').innerHTML=html;
+}
+
+// Init
+setSeason(null);
+setInterval(render,30000);
+</script>
+</body>
+</html>
